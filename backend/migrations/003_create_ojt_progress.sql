@@ -1,0 +1,13 @@
+-- UP
+CREATE TABLE ojt_progress (
+  id               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  intern_id        INT UNSIGNED NOT NULL UNIQUE,
+  hours_rendered   DECIMAL(6,2) NOT NULL DEFAULT 0.00,
+  remaining_hours  DECIMAL(6,2) NOT NULL DEFAULT 0.00,
+  completion_pct   DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  updated_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (intern_id) REFERENCES interns(id) ON DELETE CASCADE
+);
+
+-- DOWN
+DROP TABLE IF EXISTS ojt_progress;
